@@ -1,0 +1,181 @@
+/*
+ * Meeting-host ceremony console — private spin desk. Audience watches /live.
+ */
+
+.ceremony {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: calc(100vh - 2rem);
+}
+
+.ceremony__chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--rcc-gold) 35%, transparent);
+  border-radius: var(--radius-md, 0.65rem);
+  background: color-mix(in srgb, var(--ink-2, #12161f) 88%, var(--rcc-red));
+}
+
+.ceremony__chrome-label {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ceremony__chrome-progress {
+  margin-left: auto;
+  color: var(--rcc-gold);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ceremony__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.ceremony__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--text-faint) 35%, transparent);
+  border-radius: var(--radius-md, 0.65rem);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.ceremony__tab.is-active {
+  border-color: var(--rcc-gold);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rcc-gold) 45%, transparent);
+  background: color-mix(in srgb, var(--rcc-gold) 8%, transparent);
+}
+
+.ceremony__tab-meta {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.ceremony__years {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.ceremony__years--done {
+  opacity: 0.75;
+}
+
+.ceremony__year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--text-faint) 40%, transparent);
+  border-radius: var(--radius-md, 0.65rem);
+  background: color-mix(in srgb, var(--ink-2, #12161f) 70%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.ceremony__year:hover,
+.ceremony__year.is-selected {
+  border-color: var(--rcc-red);
+  background: color-mix(in srgb, var(--rcc-red) 14%, transparent);
+}
+
+.ceremony__year.is-spinning {
+  border-color: var(--rcc-gold);
+}
+
+.ceremony__year.is-done {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.ceremony__year-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.ceremony__year-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rcc-gold);
+}
+
+.ceremony__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.ceremony__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.ceremony__batch {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.ceremony__hint,
+.ceremony__note {
+  margin: 0;
+  color: var(--text-dim);
+  text-align: center;
+  max-width: 28rem;
+  line-height: 1.5;
+}
+
+.ceremony__wheel {
+  position: relative;
+  width: min(100%, 28rem);
+  aspect-ratio: 1 / 1;
+}
+
+.ceremony__wheel canvas {
+  display: block;
+}
+
+.ceremony__countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ceremony__after-reveal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .ceremony__tabs {
+    grid-template-columns: 1fr;
+  }
+}

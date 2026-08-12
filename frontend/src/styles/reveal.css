@@ -1,0 +1,234 @@
+/*
+ * The reveal. The revealed colour supplies the ambient light through --reveal-primary, so the moment
+ * belongs to that colour rather than to a generic celebration effect.
+ */
+
+.reveal {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  padding: 1.75rem 1.25rem 2rem;
+  text-align: center;
+  isolation: isolate;
+  background:
+    radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--reveal-primary) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--ink-1), var(--ink-0));
+  animation: reveal-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal__glow {
+  position: absolute;
+  left: 50%;
+  top: -22%;
+  width: 130%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--reveal-primary) 38%, transparent),
+    transparent 62%
+  );
+  filter: blur(28px);
+  z-index: -1;
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+.reveal__particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.reveal__particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--reveal-primary) 70%, #ffffff);
+  animation-name: particle-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes particle-drift {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(-46vh) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.reveal__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.reveal__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.reveal__batch {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.reveal__headline {
+  margin-top: 0.6rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.reveal__colour {
+  font-size: clamp(2.2rem, 11vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: color-mix(in srgb, var(--reveal-primary) 62%, #ffffff);
+  text-shadow: 0 0.08em 0.6em color-mix(in srgb, var(--reveal-primary) 45%, transparent);
+}
+
+.reveal__slot {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--rcc-gold);
+  text-transform: uppercase;
+}
+
+.reveal__jerseys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 22rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.reveal__jersey {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  animation: jersey-lift 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal__jersey:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.reveal__jersey figcaption {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@keyframes jersey-lift {
+  from {
+    opacity: 0;
+    transform: translateY(22px) rotateY(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal__footer {
+  margin-top: 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.reveal__footnote {
+  font-size: 0.74rem;
+  color: var(--ready);
+}
+
+.reveal__replay {
+  margin-top: 1rem;
+}
+
+/* --- projector variant --- */
+
+.reveal--projector {
+  border-radius: 0;
+  padding: 2.5vh 3vw;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.reveal--projector .reveal__batch {
+  font-size: 2.6vw;
+}
+
+.reveal--projector .reveal__headline {
+  font-size: 0.95vw;
+  letter-spacing: 0.32em;
+}
+
+.reveal--projector .reveal__colour {
+  font-size: 7vw;
+}
+
+.reveal--projector .reveal__slot {
+  font-size: 1.15vw;
+}
+
+.reveal--projector .reveal__jerseys {
+  max-width: 34vw;
+  gap: 2vw;
+}
+
+.reveal--projector .reveal__footer {
+  font-size: 0.8vw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal__glow,
+  .reveal__particle,
+  .reveal__jersey,
+  .countdown__digit {
+    animation: none;
+  }
+}

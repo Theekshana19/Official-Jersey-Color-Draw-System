@@ -1,0 +1,262 @@
+/*
+  The official design sheets: gallery affordances and the full-size preview.
+
+  Nothing here filters, tints, blends or transforms the artwork. The supplied JPEG is the official colour
+  reference, so any effect layered over it would put the screen at odds with the design the committee
+  approved — every rule below only ever sizes and positions the image.
+*/
+
+/* --- gallery card --- */
+
+.colour-card__artwork {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--ink-1);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.colour-card__artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* contain, never cover: the sheet holds the front, back, badges, name and number. */
+  object-fit: contain;
+}
+
+.colour-card__zoom {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: rgba(5, 5, 8, 0.72);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.colour-card__artwork:hover .colour-card__zoom,
+.colour-card__artwork:focus-visible .colour-card__zoom {
+  opacity: 1;
+}
+
+/* --- base + accent pair --- */
+
+.colour-card__pair {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/*
+  Base as the block, accent as an inset corner. Four pairs of designs share a base hue — 04/16 green,
+  08/17 navy, 09/15 yellow, 13/14 teal — and a single flat chip made them look like duplicates in the grid.
+*/
+.colour-card__pair-base {
+  position: relative;
+  width: 2.4rem;
+  height: 1.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  flex: none;
+  overflow: hidden;
+}
+
+.colour-card__pair-accent {
+  position: absolute;
+  inset: auto -1px -1px auto;
+  width: 1rem;
+  height: 0.8rem;
+  border-top-left-radius: var(--radius-sm);
+}
+
+.colour-card__pair-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-faint);
+}
+
+/* --- full-size preview --- */
+
+.artwork-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 3vw, 1.5rem);
+  background: rgba(3, 3, 6, 0.82);
+}
+
+.artwork-modal {
+  display: flex;
+  flex-direction: column;
+  /* The brief's dimensions: large on desktop, nearly the whole viewport on a phone. */
+  width: min(1100px, 94vw);
+  max-height: 94vh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-1);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.artwork-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.artwork-modal__eyebrow {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rcc-gold);
+}
+
+.artwork-modal__title {
+  margin: 0.15rem 0 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.artwork-modal__close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--ink-3);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.artwork-modal__close:hover {
+  color: var(--text);
+  border-color: var(--rcc-gold-deep);
+}
+
+/* The image gets the room: the stage flexes and the picture scales inside it. */
+.artwork-modal__stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 2vw, 1rem);
+  background: var(--ink-0);
+}
+
+.artwork-modal__image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  /* Whole sheet, original proportions, no crop. */
+  object-fit: contain;
+}
+
+.artwork-modal__missing {
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.artwork-modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.artwork-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+}
+
+.artwork-modal__meta dt {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.artwork-modal__meta dd {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.artwork-modal__chip {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.artwork-modal__source {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-faint);
+}
+
+/* --- reveal: one combined sheet --- */
+
+/*
+  Overrides the two-column layout used for the drawn placeholder. The official file already shows the front
+  and the back beside each other, so it gets the full width as a single figure.
+*/
+.reveal__jerseys--sheet {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 0.4rem;
+  max-width: min(46rem, 92vw);
+  margin: 1rem auto 0.5rem;
+}
+
+.reveal__jerseys--sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 52vh;
+  object-fit: contain;
+  animation: jersey-lift 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal__jerseys--sheet figcaption {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@media (max-width: 620px) {
+  .artwork-modal__foot {
+    justify-content: flex-start;
+  }
+
+  .reveal__jerseys--sheet img {
+    max-height: 44vh;
+  }
+}

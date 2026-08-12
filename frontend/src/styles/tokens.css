@@ -1,0 +1,42 @@
+/*
+ * Design tokens.
+ *
+ * The palette comes from the league's own brand marks: deep red, gold, black, white. Jersey colours
+ * are never used for chrome — they appear only where a specific colour is the subject, so that a
+ * revealed colour reads as information rather than decoration.
+ */
+
+:root {
+  --rcc-red: #b3161c;
+  --rcc-red-bright: #d4252b;
+  --rcc-gold: #f0b323;
+  --rcc-gold-deep: #c98f12;
+
+  --ink-0: #050508;
+  --ink-1: #0a0b10;
+  --ink-2: #10111a;
+  --ink-3: #171922;
+  --ink-4: #1f212c;
+  --line: #262933;
+  --line-soft: #1c1f28;
+
+  --text: #f4f3f0;
+  --text-dim: #9aa0ab;
+  --text-faint: #6b7280;
+
+  --ready: #2fbf71;
+  --waiting: #e8a33d;
+  --absent: #d8524a;
+  --sealed: #8f7ad6;
+
+  --pass: #2fbf71;
+  --fail: #e0483e;
+
+  --radius: 0.75rem;
+  --radius-sm: 0.45rem;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -20px rgba(0, 0, 0, 0.9);
+
+  --font: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+}

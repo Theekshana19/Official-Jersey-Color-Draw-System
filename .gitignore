@@ -1,0 +1,43 @@
+# --- Editor / tooling (never part of the project) ---
+.claude/
+.idea/
+.vscode/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Java / Maven ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+dependency-reduced-pom.xml
+*.class
+hs_err_pid*
+replay_pid*
+
+# --- Node / Vite ---
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+
+# --- Draw artefacts that must never be committed ---
+# Verification nonces, exported allocation records and sealed envelopes are
+# operational secrets, not source. See docs/01-verification.md §4.
+*.nonce
+draw-exports/
+verification-packages/

@@ -1,0 +1,7 @@
+# Copy to application-local.properties and fill in. That file is gitignored.
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=RccLegendsDraw;encrypt=true;trustServerCertificate=true
+spring.datasource.username=<sql-login>
+spring.datasource.password=<password>
+spring.flyway.locations=classpath:db/migration,classpath:db/seed
+rcc.admin.username=admin
+rcc.admin.password=<choose-one>

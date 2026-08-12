@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.rcc.jerseydraw</groupId>
+  <artifactId>rcc-jersey-draw</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>RCC Legends Jersey Draw</name>
+  <description>
+    Two modules, deliberately.
+
+    draw-core is the proven domain: allocation engine, draw rules, state machine, commitment format.
+    It depends on nothing but the JDK, and the build is what guarantees that — there is no Spring or
+    JPA on its classpath, so the fairness logic cannot accidentally acquire a dependency on a
+    framework, a database, or a clock.
+
+    draw-app is the Spring Boot application that persists, exposes and secures it.
+  </description>
+
+  <modules>
+    <module>draw-core</module>
+    <module>draw-app</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <junit.version>5.12.2</junit.version>
+    <spring.boot.version>3.4.1</spring.boot.version>
+  </properties>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.14.1</version>
+          <configuration>
+            <compilerArgs>
+              <!--
+                Retains parameter names in the class files. Spring needs them to bind @PathVariable,
+                @RequestParam and @Value without repeating every name as a string literal.
+                spring-boot-starter-parent normally supplies this; this build imports only the
+                dependency BOM, so it has to be set here.
+              -->
+              <arg>-parameters</arg>
+            </compilerArgs>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.5</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

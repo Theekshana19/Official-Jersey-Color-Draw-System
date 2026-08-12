@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.rcc.jerseydraw</groupId>
+    <artifactId>rcc-jersey-draw</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>rcc-draw-core</artifactId>
+  <packaging>jar</packaging>
+
+  <name>RCC Legends Draw — Domain Core</name>
+  <description>
+    Pure-Java domain core: allocation engine, draw rules, draw state machine, commitment and
+    verification.
+
+    Zero dependencies beyond the JDK and JUnit. This is the Phase 0 baseline — frozen. Its behaviour
+    is pinned by 56 tests including statistical uniformity checks and a commitment hash validated
+    against an external SHA-256 implementation. Nothing here may gain a Spring, JPA or database
+    dependency; the module boundary is what enforces that.
+  </description>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

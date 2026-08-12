@@ -1,0 +1,145 @@
+/*
+ * Styling for the Phase 1A wheel test harness at /dev/wheel. Kept separate from the product
+ * surfaces because it is a developer tool, not part of the ceremony.
+ */
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1rem 1rem 3rem;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.stage {
+  margin: 0 0 1.5rem;
+}
+
+.stage__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  touch-action: manipulation;
+}
+
+.stage__canvas canvas {
+  display: block;
+}
+
+.stage__hint {
+  margin: 0.4rem 0 0;
+  text-align: center;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.page .panel {
+  margin-bottom: 0.9rem;
+}
+
+.page .field {
+  margin-bottom: 0.9rem;
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.6rem 0.65rem;
+  font-size: 1rem;
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+
+.verdict--pass {
+  border-color: rgba(47, 191, 113, 0.45);
+  background: rgba(47, 191, 113, 0.07);
+}
+
+.verdict--fail {
+  border-color: rgba(224, 72, 62, 0.5);
+  background: rgba(224, 72, 62, 0.08);
+}
+
+.verdict__badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.3rem;
+}
+
+.verdict--pass .verdict__badge {
+  background: var(--pass);
+  color: #05170d;
+}
+
+.verdict--fail .verdict__badge {
+  background: var(--fail);
+  color: #1d0503;
+}
+
+.verdict__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.verdict__facts dt {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.verdict__facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mismatches {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--fail);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 0 1.5rem;
+    align-items: start;
+  }
+
+  .page > .masthead {
+    grid-column: 1 / -1;
+  }
+
+  .stage {
+    grid-column: 1;
+    grid-row: 2 / span 5;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .page .panel {
+    grid-column: 2;
+  }
+}

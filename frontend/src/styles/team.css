@@ -1,0 +1,257 @@
+/*
+ * Team leader phone. Mobile-first: this is the only surface most people at the event will touch, and
+ * it is designed for one hand, one decision at a time, on a screen held at arm's length.
+ */
+
+.team {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.team--wide {
+  max-width: 34rem;
+}
+
+.team__note {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* --- gate --- */
+
+.team__gate {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.team__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.team__batch {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.team__status {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.team__status--sealed {
+  color: var(--ready);
+}
+
+.team__status--muted {
+  color: var(--text-faint);
+}
+
+/* --- wheel stage --- */
+
+.team__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.team__wheel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  touch-action: manipulation;
+}
+
+.team__wheel canvas {
+  display: block;
+}
+
+.spin-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 27%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--rcc-gold);
+  font-size: clamp(1.05rem, 5vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-shadow: 0 0.1em 0.35em rgba(0, 0, 0, 0.8);
+}
+
+.spin-button:disabled {
+  cursor: default;
+  color: #6c6a63;
+}
+
+.team__countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, rgba(4, 4, 8, 0.72), rgba(4, 4, 8, 0.94));
+  border-radius: 50%;
+  animation: countdown-dim 260ms ease both;
+}
+
+@keyframes countdown-dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.team__stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.team__stage-batch {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.team__hint {
+  text-align: center;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  min-height: 1rem;
+}
+
+/* --- countdown --- */
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.countdown__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.countdown__slot-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.countdown__slot-number {
+  font-family: var(--font-mono);
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--rcc-gold);
+  line-height: 1;
+}
+
+.countdown__digit {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+  animation: countdown-pop 620ms ease both;
+}
+
+.countdown__digit--flash {
+  animation: countdown-flash 380ms ease both;
+}
+
+@keyframes countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes countdown-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 40rem rgba(255, 255, 255, 0);
+  }
+}
+
+/* --- live connection indicator (Phase 5) --- */
+
+.live-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.live-dot__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.live-dot--connected {
+  color: var(--ready);
+}
+
+.live-dot--connecting,
+.live-dot--reconnecting {
+  color: var(--waiting);
+}
+
+.live-dot--reconnecting .live-dot__dot {
+  animation: live-pulse 1.1s ease-in-out infinite;
+}
+
+.live-dot--offline {
+  color: var(--absent);
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
